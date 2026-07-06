@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mediapipe-utils"
+version = "0.1.0"
+description = "Ergonomic post-processing for MediaPipe landmark output: named access, editing with write-back, aspect-ratio-correct geometry, mirroring, and conversion. Unofficial; not affiliated with Google."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Kazi Reyazul Hasan" }]
+keywords = ["mediapipe", "landmarks", "hand", "pose", "face", "keypoints", "computer-vision"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+mediapipe = ["mediapipe"]
+pandas = ["pandas"]
+viz = ["opencv-python", "matplotlib"]
+all = ["mediapipe", "pandas", "opencv-python", "matplotlib"]
+dev = ["pytest", "pandas", "matplotlib", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/kreyazulh/mediapipe-utils"
+Issues = "https://github.com/kreyazulh/mediapipe-utils/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mediapipe_utils"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
